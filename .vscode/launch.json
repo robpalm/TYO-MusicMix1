@@ -13,22 +13,22 @@
       "name": "FS-UAE / Refined / A1000 / KS1.2",
       "type": "node-terminal",
       "request": "launch",
-      "command": "\"${config:amiga.baseDir}/${config:amiga.fsUaeBin}\" --amiga-model=A1000 --kickstart-file=\"${config:amiga.baseDir}/${config:amiga.kickstart1.2}\" --floppy-drive-0=\"${workspaceFolder}/${config:amiga.buildDir}/${config:amiga.refinedName}\"",
-      "preLaunchTask": "Amiga: Build"
+      "command": "\"${config:amiga.baseDir}/${config:amiga.fsUaeBin}\" --amiga-model=A1000 --kickstart-file=\"${config:amiga.baseDir}/${config:amiga.kickstart1.2}\" --floppy-drive-0=\"${workspaceFolder}/${config:amiga.buildDir}/${config:amiga.refinedName}.adf\"",
+      "preLaunchTask": "Amiga: ADF Refined"
     },
     {
       "name": "FS-UAE / Refined / A500 / KS1.3",
       "type": "node-terminal",
       "request": "launch",
-      "command": "\"${config:amiga.baseDir}/${config:amiga.fsUaeBin}\" --amiga-model=A500 --kickstart-file=\"${config:amiga.baseDir}/${config:amiga.kickstart1.3}\" --floppy-drive-0=\"${workspaceFolder}/${config:amiga.buildDir}/${config:amiga.refinedName}\"",
-      "preLaunchTask": "Amiga: Build"
+      "command": "\"${config:amiga.baseDir}/${config:amiga.fsUaeBin}\" --amiga-model=A500 --kickstart-file=\"${config:amiga.baseDir}/${config:amiga.kickstart1.3}\" --floppy-drive-0=\"${workspaceFolder}/${config:amiga.buildDir}/${config:amiga.refinedName}.adf\"",
+      "preLaunchTask": "Amiga: ADF Refined"
     },
     // Copperline - Original
     {
       "name": "Copperline / Original / A1000 / KS1.2",
       "type": "node-terminal",
       "request": "launch",
-      "command": "\"${config:amiga.baseDir}/${config:amiga.copperlineBin}\" --factory --model A1000 --chip 512K --floppy-speed 800 \"${config:amiga.baseDir}/${config:amiga.bootstrapRom}\" \"${config:amiga.baseDir}/${config:amiga.kickstartDisk1.2}\" \"${workspaceFolder}/${config:amiga.buildDir}/${config:amiga.originalName}.adf\"",
+      "command": "\"${config:amiga.baseDir}/${config:amiga.copperlineBin}\" --factory --model A1000 --chip 512K --floppy-speed 800 \"${config:amiga.baseDir}/${config:amiga.bootstrapRom}\" \"${config:amiga.baseDir}/${config:amiga.kickstartDisk1.2}\" \"${workspaceFolder}/${config:amiga.buildDir}/TYO-MusicMix1-original.adf\"",
       "preLaunchTask": "Amiga: ADF Original"
     },
     // Copperline - Refined
@@ -54,22 +54,6 @@
       "preLaunchTask": "Amiga: ADF Refined"
     },
     // Amiga Assembly - Debug
-    {
-      "name": "Copperline: Debug Original",
-      "type": "amiga-assembly",
-      "request": "launch",
-      "emulatorType": "copperline",
-      "emulatorBin": "${config:amiga.baseDir}/${config:amiga.copperlineBin}",
-      "copperlineAdapter": "${config:amiga.baseDir}/${config:amiga.copperlineCtl}",
-      "program": "${workspaceFolder}/build/run/original/demo",
-      "stopOnEntry": true,
-      "copperlineOptions": {
-        "factory": true,
-        "model": "A500",
-        "rom": "${config:amiga.baseDir}/${config:amiga.kickstart1.3}"
-      },
-      "preLaunchTask": "Amiga: Prepare Original for Copperline"
-    },
     {
       "name": "Copperline / Refined / A500 / KS1.3 / Debug",
       "type": "amiga-assembly",

@@ -7,13 +7,29 @@
       "type": "process",
       "command": "python3",
       "args": [
-        "tools/analyze-demo.py",
-        "--prepare-original"
+        "tools/analyze-musicmix.py",
+        "--original-adf"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "dependsOn": "Amiga: Initialize Demo"
+    },
+    {
+      "label": "Amiga: Prepare Refined",
+      "hide": true,
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/analyze-musicmix.py",
+        "--prepare-refined"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": "Amiga: Initialize Demo"
     },
     {
       "label": "Amiga: Initialize Demo",
@@ -32,12 +48,14 @@
       "type": "process",
       "command": "python3",
       "args": [
-        "tools/analyze-demo.py"
+        "tools/analyze-musicmix.py",
+        "--compat"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "dependsOn": "Amiga: Initialize Demo"
     },
     {
       "label": "Amiga: Prepare",
@@ -68,7 +86,7 @@
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "dependsOn": "Amiga: Prepare",
+      "dependsOn": "Amiga: Prepare Refined",
       "problemMatcher": {
         "owner": "vasm",
         "fileLocation": [
@@ -123,30 +141,27 @@
     {
       "label": "Amiga: ADF Original",
       "type": "process",
-      "command": "${config:amiga.baseDir}/${config:amiga.copperlineCtl}",
+      "command": "python3",
       "args": [
-        "exe2adf",
-        "${config:amiga.originalDir}/${config:amiga.originalName}",
-        "--boot",
-        "--out",
-        "${config:amiga.buildDir}/${config:amiga.originalName}.adf"
+        "tools/analyze-musicmix.py",
+        "--original-adf"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "dependsOn": "Amiga: Prepare",
+      "dependsOn": "Amiga: Initialize Demo",
       "problemMatcher": []
     },
     {
       "label": "Amiga: ADF Refined",
       "type": "process",
-      "command": "${config:amiga.baseDir}/${config:amiga.copperlineCtl}",
+      "command": "python3",
       "args": [
-        "exe2adf",
+        "tools/analyze-musicmix.py",
+        "--make-refined-adf",
         "${config:amiga.buildDir}/${config:amiga.refinedName}",
-        "--boot",
-        "--out",
-        "${config:amiga.buildDir}/${config:amiga.refinedName}.adf"
+        "--copperline-ctl",
+        "${config:amiga.baseDir}/${config:amiga.copperlineCtl}"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

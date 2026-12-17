@@ -19,3 +19,6 @@ __pycache__/
 
 # Regenerable toolkit reports, payloads and listings
 /analysis/generated/
+
+# Editable local history: original scrolltext includes contact details.
+/assets/scrolltext.txt

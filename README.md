@@ -1,138 +1,25 @@
-# Amiga Demo Template
+# TYO Music Mix 1
 
-A reusable restoration workspace for Amiga demos by Mr Magoo / Fenzie
-(The Young Ones, later DefJam). Based on the working development setups of
-The Mighty Copperlist and Vortex 42 Party Demo 2.
+A 1988 The Young Ones music disk, restored from the original `TYO-MusicMix1.dms`.
 
-This private template contains no historical demo binaries, graphics, music,
-Kickstart images or emulator binaries. Replace this README with the production
-README using the outline in [RESTORATION.md](RESTORATION.md).
+| Version | What it is |
+| --- | --- |
+| Original | Unchanged DMS in `original/`. Its decoded ADF is `build/TYO-MusicMix1-original.adf`. |
+| Refined | Relocatable AmigaDOS executable and boot floppy. Original start image, animated menu, scroller and all eight tracks. |
 
-## Start a project
+**Play Refined:** boot `build/TYO-MusicMix1-2026.adf`. Left-click the splash, then use **F1–F8**. **Esc** or another left click leaves the menu and restores AmigaDOS. A real floppy load can pause the scroller briefly while the selected song is read. The original Copper wave still travels down the logo; Refined aligns the fetch window to remove the moving horizontal seams seen in Copperline. The demo keeps sprite DMA off to prevent stray vertical stripes from leftover system sprite data.
 
-1. On GitHub, use **Use this template → Create a new repository**. Choose a
-   production-specific name, e.g. `TYO-Arvika-Demo1`. Keep it private until
-   ready for publication.
-2. Clone the new repository and open its root in VS Code.
-3. Place exactly one unchanged original in `original/`.
-4. Run **Amiga: Initialize Demo** from **Tasks: Run Task**. The task creates
-   `demo.json` with the original's project-relative path and SHA-256.
-5. Run **Amiga: Analyze Original** and open `analysis/generated/report.json`.
-   Follow [RESTORATION.md](RESTORATION.md) before editing `src/main.s`.
+**Compatibility reference:** `build/TYO-MusicMix1-compat.adf` runs the original code with its WaitBlit library-pointer fix and the F3 read-length fix. It is an analysis reference, not a third restoration edition. Its historical logo behavior is intentionally unchanged.
 
-Neither task asks you to rename the original or edit VS Code settings. The
-existing build and legacy emulator presets still use their `amiga.*` settings.
+## Build and analyze
 
-## Debug the original
+- **Amiga: Build (⌘⇧B)** prepares local assets from the pinned DMS, assembles and links `build/TYO-MusicMix1-2026`. The executable and its `musicmix.dat` file must stay together when launching from AmigaDOS. From a standard Amiga shell, make their directory the current directory first. Copperline direct launch also works.
+- **Amiga: ADF Refined** builds the executable and packages it with its score file on a bootable disk. The A500 direct and A1000/A500 disk launch configurations use the matching output.
+- **Amiga: ADF Original** unpacks the DMS. Do not wrap it with `exe2adf`, which would put the compressed archive on a new filesystem rather than reproduce the original boot disk.
+- **Amiga: Analyze Original** validates and extracts the source DMS via xDMS. The usual sibling `../../converters/xdms` is discovered automatically; otherwise configure `XDMS` or put `xdms` on PATH. Bootable Refined packaging also needs Copperline's `copperline-ctl` and `xdftool`.
+- **Scrolltext:** edit [`assets/scrolltext.txt`](assets/scrolltext.txt), then build Refined again. Enable word wrap for the original long line. The font supports ASCII `0x20–0x5B` (uppercase, digits and some punctuation). A source line break becomes a space; the final newline is ignored. The build adds the Amiga end marker automatically. This local file is initialized from the DMS, never overwritten by the tools, and excluded from Git because it contains historical contact information.
+- **Previews:** the [scroll font sheet](assets/preview/scroll-font.png) is the original 60 glyphs in ASCII order (`$20–$5B`), ten 32×28 cells per row, with the original scanline colors. The first, blank cell is the space. The [splash](assets/preview/splash.png) and [track menu labels](assets/preview/menu-labels.png) come from original bitplanes. The local `analysis/generated/musicmix/audio-previews/` WAVs are emulator captures, not soundtrack releases.
 
-Choose **Copperline: Debug Original** in VS Code. Its preparation task checks
-the original from `demo.json` and stages a copy at `build/run/original/demo`.
-Copperline can write to the directory it launches from, so it only sees the
-staging directory, never `original/`. If preparation fails, do not choose
-**Debug Anyway**. The existing Kickstart 1.2/ADF configuration remains separate.
+The compatibility reference and Refined were tested with all eight track selections in Copperline on PAL A1000/Kickstart 1.2 and A500/Kickstart 1.3, both with 512 KiB Chip RAM and no expansion RAM. Refined's splash is an exact image match, and its audio matches the original compositions and cadence. Mixer WAVs are not sample-identical; F2 in particular has small retrigger phase differences. The port still uses audited local original replay code for F1 and F3; the other players are recovered assembler routines. Real hardware and NTSC remain unverified.
 
-This new configuration starts a HUNK executable with the A500/Kickstart 1.3
-profile and pauses at its entry. An unpacked `payload.raw` is a memory image,
-not a runnable DOS program. For Test The Sprite, set an instruction breakpoint
-at `$4D000` after entry and continue to investigate the unpacker handoff.
-
-## Layout
-
-```text
-.vscode/        Shared tasks, launch configurations and project settings
-original/       Unmodified historical executable
-analysis/       Disassembly, archival reconstruction and research notes
-assets/         Binary assets consumed by the assembler
-  preview/      PNG, WAV and optional video previews
-src/            Maintained restored assembly
-  main.s        Entry point (initially a smoke test)
-tools/          Verification and production-specific restoration scripts
-build/          Generated locally; ignored by Git
-RESTORATION.md   Restoration workflow and production README outline
-```
-
-Empty directories are retained with `.gitkeep`; remove those placeholders when
-adding real files if desired. Keep required `.bin` assets tracked in Git.
-
-## Development environment
-
-Install vasm (`vasmm68k_mot`) and vlink on PATH. For macOS, if your tools are
-installed in `~/Developer/amiga/tools/bin`, add this to `~/.zprofile` and restart
-VS Code:
-
-```sh
-export PATH="$HOME/Developer/amiga/tools/bin:$PATH"
-```
-
-Use VS Code user settings (not repository settings) for machine-specific paths.
-Adjust this example to your own installation. All paths except `amiga.baseDir`
-are relative to that directory.
-
-```jsonc
-{
-    "amiga.baseDir": "/Users/yourname/Developer/amiga",
-    "amiga.copperlineBin": "emulators/Copperline.app/Contents/MacOS/copperline",
-    "amiga.copperlineCtl": "emulators/Copperline.app/Contents/MacOS/copperline-ctl",
-    "amiga.fsUaeBin": "emulators/FS-UAE.app/Contents/MacOS/fs-uae",
-    "amiga.bootstrapRom": "firmwares/amiga-boot-a1000.rom",
-    "amiga.kickstart1.2": "firmwares/kick33180.A500",
-    "amiga.kickstart1.3": "firmwares/kick34005.A500",
-    "amiga.kickstartDisk1.2": "firmwares/kickdisks/kickstart-1.2.adf"
-}
-```
-
-Install the recommended Amiga Assembly extension (`prb28.amiga-assembly`) for
-the debug configuration. Use legally obtained firmware images stored outside
-this repository.
-
-## Build and run
-
-Press **Cmd+Shift+B** to build. Alternatively, from the repository root:
-
-```sh
-mkdir -p build
-vasmm68k_mot -m68000 -Fhunk -linedebug -no-opt -o build/GROUP-Demo-2026.o src/main.s
-vlink -bamigahunk -Bstatic -kick1 -o build/GROUP-Demo-2026 build/GROUP-Demo-2026.o
-```
-
-Replace the sample name with the configured refined filename. The smoke test
-returns immediately to AmigaDOS and deliberately displays nothing.
-
-### Tasks
-
-| Task | Purpose |
-|---|---|
-| Amiga: Prepare | Create build directory |
-| Amiga: Assemble | Assemble main.s |
-| Amiga: Build | Assemble and link refined executable (default) |
-| Amiga: Clean | Remove refined executable and object file; does not remove ADFs |
-| Amiga: ADF Original | Create bootable ADF from original using copperline-ctl |
-| Amiga: ADF Refined | Build and create bootable ADF |
-
-### Launch configurations
-
-| Emulator | Version | Machine | Method |
-|---|---|---|---|
-| FS-UAE | Original | A1000 KS1.2 | Executable as virtual floppy |
-| FS-UAE | Refined | A1000 KS1.2 | Executable as virtual floppy |
-| FS-UAE | Refined | A500 KS1.3 | Executable as virtual floppy |
-| Copperline | Original | A1000 KS1.2 | Bootable ADF |
-| Copperline | Refined | A1000 KS1.2 | Bootable ADF |
-| Copperline | Refined | A500 KS1.3 | Direct --run |
-| Copperline | Refined | A500 KS1.3 | Bootable ADF |
-| Copperline | Refined | A500 KS1.3 | Amiga Assembly debugger |
-
-For A1000 Copperline launches, boot Kickstart from its disk and switch to the
-demo ADF when needed. The original configurations need an actual original file.
-Use ADF boot as a compatibility baseline; direct launch may leave different
-hardware state. See [Copperline issue #1155](https://github.com/CopperlineHQ/Copperline/issues/1155).
-
-The tasks, launch and extension configurations are copied unchanged from both
-existing restoration projects. Test compatibility per production; old demos
-may depend on particular machines, Kickstart versions or memory layouts.
-
-## Publication
-
-Keep generated build outputs, ROMs and machine-local configuration out of Git.
-Review rights to third-party music, graphics and code before making a repository
-public. No blanket licence is included: choose appropriate terms per production.
+See [disk layout, playback evidence, and implementation details](analysis/disk-and-replay.md). The disk preserves period credits as part of the production. The DMS, generated music and original scrolltext are local source material, not separate publication assets.
