@@ -68,6 +68,8 @@ The original splash still displayed on an A1000 with Kickstart 1.2 and 512 KiB, 
 | Horizontal seams travelled through the Copper logo even when Copperline ran the original code. | Refined aligns the fetch window to the low-resolution word grid while retaining the fetch width, fine scroll values, wave and one-update-per-field cadence. |
 | Stray vertical stripes could appear across logo, scroller and labels. | Refined keeps unused sprite DMA off while the demo owns the display and restores saved DMA state on exit. This is separate from the horizontal seam correction. |
 
+The first splash also needs vlink’s `-Z` option (keep trailing zero bytes in initialized hunks). Without it, the linker omits 20 zero bytes at the end of the last splash bitplane. A clean boot happened to supply zeros; loading from the Fenzie Demodisk reused memory and exposed yellow streaks on the last row. The option keeps every bitplane byte explicit and correct without changing the historical artwork.
+
 Refined is a relocatable AmigaDOS executable. It reserves Paula channels through `audio.device` when available, reads keys through `keyboard.device`, and does not install the legacy interrupt vectors. It releases the Blitter around DOS reads, which otherwise stalled floppy playback under Kickstart 1.2. The exit path stops the demo’s DMA, restores the system display and releases its resources.
 
 The [disk and replay notes](analysis/disk-and-replay.md) preserve offsets, comparison results and the two-patch compatibility image. That image is a research reference, not a third release. A byte-identical source reconstruction was not required for Refined.

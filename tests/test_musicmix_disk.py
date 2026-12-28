@@ -1,4 +1,7 @@
 import importlib.util
+import json
+import shutil
+import subprocess
 from pathlib import Path
 import struct
 import tempfile
@@ -12,6 +15,32 @@ spec.loader.exec_module(musicmix)
 
 
 class DiskTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("vasmm68k_mot") and shutil.which("vlink"),
+                         "68000 assembler and linker required")
+    def test_splash_bitplanes_are_explicit_in_linked_hunk(self):
+        root = Path(__file__).resolve().parents[1]
+        tasks = json.loads((root / ".vscode/tasks.json").read_text())["tasks"]
+        build = next(task for task in tasks if task["label"] == "Amiga: Build")
+        flags = build["args"][:build["args"].index("-o")]
+        # The real splash module ends its initialized Chip RAM hunk with zeros.
+        # Reproduce the linker boundary independently of generated disk resources.
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            source = work / "splash.s"
+            source.write_text('        section splash_test,code\n'
+                              '        include "src/splash.s"\n')
+            obj = work / "splash.o"
+            exe = work / "Splash"
+            subprocess.run(["vasmm68k_mot", "-m68000", "-Fhunk", "-no-opt",
+                            "-o", str(obj), str(source)], cwd=root, check=True,
+                           capture_output=True)
+            subprocess.run(["vlink", *flags, "-o", str(exe), str(obj)],
+                           cwd=root, check=True, capture_output=True)
+            planes = b"".join((root / f"assets/display/splash-plane-{i}.bin").read_bytes()
+                              for i in range(3))
+            self.assertEqual(len(planes), 3 * 40 * 256)
+            self.assertIn(planes, exe.read_bytes())
+
     def test_scrolltext_accepts_ascii_and_adds_terminator(self):
         self.assertEqual(musicmix.encode_scrolltext(b"  HELLO  \r\nWORLD!\n"),
                          b"  HELLO   WORLD!\xff")
