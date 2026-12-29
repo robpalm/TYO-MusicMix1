@@ -2,7 +2,7 @@
 
 **The Young Ones · Amiga · 1988**
 
-A music disk and a dispatch from The Young Ones’ return to demo-making. Behind a rippling Copper logo and a giant coloured scroller are eight selections from the Amiga scene of 1988, chosen and extracted by Fenzie. The same scroll announces a demo contest, offers advice on surviving a bootblock virus and reports the result of a badminton match.
+A music disk and a dispatch from The Young Ones’ return to demo-making. Behind a rippling Copper logo and a giant coloured scroller are eight selections from the Amiga scene of 1988 that I chose and extracted. The same scroll announces a demo contest, offers advice on surviving a bootblock virus and reports the result of a badminton match.
 
 ![Refined Music Mix 1 menu with the animated The Young Ones logo, scroller and eight F-key selections](assets/preview/refined-menu.png)
 
@@ -10,11 +10,11 @@ A music disk and a dispatch from The Young Ones’ return to demo-making. Behind
 
 ## Historical Background
 
-Fenzie introduces the disk as The Young Ones’ first demo in a long time and declares that the group has “started for real.” It is both a music collection and an argument for music made from scores, rather than the long sampled recordings heard in some contemporary productions. He also explains why *Crystal Hammer* and *Rally Master* did not make the cut: Dr. Mabuse had already used them in his own mix.
+In the original scroll I introduce the disk as The Young Ones’ first demo in a long time and declare that we have “started for real.” It is both a music collection and an argument for music made from scores, rather than the long sampled recordings heard in some contemporary productions. I also explain why *Crystal Hammer* and *Rally Master* did not make the cut: Dr. Mabuse had already used them in his own mix.
 
 The scroll records a match against members of The Three Amigos on 20 February and gives 20 April as the demo contest deadline. Neither is a release date. [Janeway’s group catalog](https://janeway.exotica.org.uk/author.php?id=5437) dates *Music Mix* to March 1988. [Planet Emulation’s disk entry](https://www.planetemu.net/en/rom/commodore-amiga-demos-music/music-mix-i-1988-03-the-young-ones-ks1-2) gives the same month and lists ADF CRC-32 `9e998aaf`, which matches this project’s decoded disk. The exact release day and party are not established. This is not the separately cataloged [Whittaker Music-Mix](https://demozoo.org/productions/208802/) by Defjam and The Young Ones.
 
-Robert Palmqvist briefly used **Mr Magoo** in The Young Ones before switching to **Fenzie**, the name on this disk. He later used Fenzie in DefJam.
+My first handle in The Young Ones was **Mr Magoo**. I then switched to **Fenzie**, the name on this disk, and continued using it in Defjam.
 
 ## The Original Production
 
@@ -28,17 +28,6 @@ The disk starts with a splash screen. A left click loads the music menu: a logo 
 | F4 | HQC and MCP | F8 | Rage and Dynamic-Systems |
 
 Original boots from the disk’s own loader; it does not start from a file in an AmigaDOS directory. Select a track with **F1–F8**. In Refined, **Esc** or another left click returns to AmigaDOS.
-
-## Original Credits
-
-| Contribution | Attribution and evidence |
-| --- | --- |
-| Programming, text and music selection/extraction | **Fenzie** signs the scroll and describes making the disk and extracting most of the scores from demos and intros. [Janeway’s author entry](https://janeway.exotica.org.uk/author.php?id=5806) credits code and text. |
-| Scroll font | **Lorien**, thanked by name for the font in the original scroll. The credits for the rest of the main display have not been established here. |
-| F7 music | **Rob Hubbard**, credited in the embedded Sanxion production and named in the menu. |
-| F7 embedded production | Its own credits name **Il Scuro** for programming/extraction and **Mat** for graphics. These are not credits for the Music Mix shell. |
-| F6, possible identification | [Janeway’s *Journey Through Galaxy* entry](https://janeway.exotica.org.uk/release.php?id=34181) lists Mark II’s score as featured in the March 1988 mix, consistent with the F6 label. The recovered audio data has not been matched to the standalone score. |
-| Other compositions and replayers | Not attributed from menu labels alone. F8’s score is identified as `mzsong` in a 15-instrument SoundTracker format; that identifies a format and title, not a composer. |
 
 ## Original Scrolltext
 
@@ -133,9 +122,20 @@ The scroll describes a backup of the first track at track 79. In this specific i
 
 ## Acknowledgements & References
 
-Thanks to the original contributors credited above, and to Fenzie for preserving the disk and for the Copperline debugging that confirmed the library-base failure. The modern restoration and documentation were developed with assistance from ChatGPT.
+Thanks to the original contributors credited above. I preserved the disk and investigated the library-base failure in Copperline; the 2026 restoration and documentation were developed with assistance from ChatGPT.
 
 - [Janeway: The Young Ones discography](https://janeway.exotica.org.uk/author.php?id=5437) and [Fenzie credits](https://janeway.exotica.org.uk/author.php?id=5806).
 - [Demozoo: Vortex 42 Party Demo 2](https://demozoo.org/productions/1323/), a related The Young Ones production, and [Whittaker Music-Mix](https://demozoo.org/productions/208802/), a separate release.
 - [Copperline](https://copperline.dev/) and its [headless scripting guide](https://copperline.dev/docs/headless/).
 - [Disk and replay notes](analysis/disk-and-replay.md), including the hardware reference used for the Copper fetch correction.
+
+## Original Credits
+
+| Contribution | Attribution and evidence |
+| --- | --- |
+| Programming, text and music selection/extraction | **Mr Magoo / Fenzie (Robert Palmqvist)**. I signed the scroll and described making the disk and extracting most of the scores from demos and intros. [Janeway’s author entry](https://janeway.exotica.org.uk/author.php?id=5806) credits code and text. |
+| Scroll font | **Lorien (Petrus Kärkkäinen)**, thanked by name for the font in the original scroll. The credits for the rest of the main display have not been established here. |
+| F7 music | **Rob Hubbard**, credited in the embedded Sanxion production and named in the menu. |
+| F7 embedded production | Its own credits name **Il Scuro** for programming/extraction and **Mat** for graphics. These are not credits for the Music Mix shell. |
+| F6, possible identification | [Janeway’s *Journey Through Galaxy* entry](https://janeway.exotica.org.uk/release.php?id=34181) lists Mark II’s score as featured in the March 1988 mix, consistent with the F6 label. The recovered audio data has not been matched to the standalone score. |
+| Other compositions and replayers | Not attributed from menu labels alone. F8’s score is identified as `mzsong` in a 15-instrument SoundTracker format; that identifies a format and title, not a composer. |
